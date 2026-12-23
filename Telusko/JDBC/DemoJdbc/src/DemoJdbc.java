@@ -1,7 +1,4 @@
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.ResultSet;
-import java.sql.Statement;
+import java.sql.*;
 
 public class DemoJdbc {
     public static void main(String[] args) throws Exception {
@@ -20,23 +17,27 @@ public class DemoJdbc {
         String pass = "root";
         //String sql = "SELECT * FROM student WHERE sid = 2";
         //String sql = "SELECT sname FROM student WHERE sid = 1";
-        String sql = "SELECT * FROM student";
+        //String sql = "SELECT * FROM student";
+        String sql = "INSERT INTO student VALUES (?, ?, ?)";
+        int sid = 101;
+        String sname = "Ravi";
+        int marks = 72;
 
         Class.forName("org.postgresql.Driver");
         Connection conn = DriverManager.getConnection(url, uname, pass);
 
         System.out.println("Connection Established");
 
-        Statement st = conn.createStatement();
-        ResultSet rs = st.executeQuery(sql);
+        //Statement st = conn.createStatement();
+        PreparedStatement ps = conn.prepareStatement(sql);
+        ps.setInt(1, sid);
+        ps.setString(2, sname);
+        ps.setInt(3, marks);
 
+        ps.execute();
         //System.out.println(rs.next()); //gives boolean value is next row exist
 
-        while(rs.next()){
-            System.out.print(rs.getInt(1) + " - ");
-            System.out.print(rs.getString(2) + " - ");
-            System.out.println(rs.getInt(3));
-        }
+
 
 //        String name = rs.getString("sname");
 //        System.out.println("The student name is "+ name);
