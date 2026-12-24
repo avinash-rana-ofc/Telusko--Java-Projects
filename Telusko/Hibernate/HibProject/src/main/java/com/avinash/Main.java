@@ -8,9 +8,9 @@ import org.hibernate.cfg.Configuration;
 public class Main {
     public static void main(String[] args) {
         Student s1 = new Student();
-        s1.setsAge(30);
-        s1.setRollNo(7);
-        s1.setsName("Avinash");
+        s1.setsAge(31);
+        s1.setRollNo(1);
+        s1.setsName("Debaleena");
 
         System.out.println(s1);
 
