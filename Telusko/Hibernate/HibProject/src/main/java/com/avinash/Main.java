@@ -8,9 +8,7 @@ import org.hibernate.cfg.Configuration;
 public class Main {
     public static void main(String[] args) {
         Student s1 = new Student();
-        s1.setsAge(0);
-        s1.setRollNo(2);
-        s1.setsName("Aadyansha");
+
 
         System.out.println(s1);
 
@@ -22,9 +20,11 @@ public class Main {
 
         Session session = sf.openSession();
 
+        s1 = session.find(Student.class, 2);
+
         Transaction tx = session.beginTransaction();
 
-        session.merge(s1);
+        session.remove(s1);
 
         tx.commit();
 
