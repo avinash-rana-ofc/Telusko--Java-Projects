@@ -14,6 +14,7 @@ public class Main {
 
         System.out.println(s1);
 
+        Student s2= null;
 
         SessionFactory sf = new Configuration()
                 .addAnnotatedClass(com.avinash.Student.class)
@@ -22,11 +23,11 @@ public class Main {
 
         Session session = sf.openSession();
 
-        Transaction transaction = session.beginTransaction();
-        session.persist(s1);
+        s2 = session.find(Student.class, 3);
 
-        transaction.commit();
         session.close();
         sf.close();
+
+        System.out.println(s2);
     }
 }
