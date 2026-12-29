@@ -7,24 +7,25 @@ import org.hibernate.cfg.Configuration;
 
 public class Main {
     public static void main(String[] args) {
-        Student s1 = new Student();
+        Alien a1 = new Alien();
+        a1.setAid(1);
+        a1.setAname("Alen");
+        a1.setTech("Java");
 
-
-        System.out.println(s1);
 
 
         SessionFactory sf = new Configuration()
-                .addAnnotatedClass(com.avinash.Student.class)
+                .addAnnotatedClass(com.avinash.Alien.class)
                 .configure()
                 .buildSessionFactory();//cfg.buildSessionFactory();
 
         Session session = sf.openSession();
 
-        s1 = session.find(Student.class, 2);
+        //a1 = session.find(Alien.class, 2);
 
         Transaction tx = session.beginTransaction();
 
-        session.remove(s1);
+        session.persist(a1);
 
         tx.commit();
 
@@ -32,6 +33,6 @@ public class Main {
         session.close();
         sf.close();
 
-        System.out.println(s1);
+        System.out.println(a1);
     }
 }
