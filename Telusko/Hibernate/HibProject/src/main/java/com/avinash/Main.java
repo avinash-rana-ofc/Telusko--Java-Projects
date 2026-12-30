@@ -7,10 +7,16 @@ import org.hibernate.cfg.Configuration;
 
 public class Main {
     public static void main(String[] args) {
+        Laptop l1 = new Laptop();
+        l1.setBrand("Asus");
+        l1.setModel("Notebook");
+        l1.setRam(16);
+
         Alien a1 = new Alien();
         a1.setAid(1);
         a1.setAname("Alen");
         a1.setTech("Java");
+        a1.setLaptop(l1);
 
 
 
@@ -20,8 +26,6 @@ public class Main {
                 .buildSessionFactory();//cfg.buildSessionFactory();
 
         Session session = sf.openSession();
-
-        //a1 = session.find(Alien.class, 2);
 
         Transaction tx = session.beginTransaction();
 
