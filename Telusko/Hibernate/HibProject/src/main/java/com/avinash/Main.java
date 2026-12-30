@@ -8,6 +8,7 @@ import org.hibernate.cfg.Configuration;
 public class Main {
     public static void main(String[] args) {
         Laptop l1 = new Laptop();
+        l1.setLid(1);
         l1.setBrand("Asus");
         l1.setModel("Notebook");
         l1.setRam(16);
@@ -22,6 +23,7 @@ public class Main {
 
         SessionFactory sf = new Configuration()
                 .addAnnotatedClass(com.avinash.Alien.class)
+                .addAnnotatedClass(com.avinash.Laptop.class)
                 .configure()
                 .buildSessionFactory();//cfg.buildSessionFactory();
 
@@ -29,6 +31,7 @@ public class Main {
 
         Transaction tx = session.beginTransaction();
 
+        session.persist(l1);
         session.persist(a1);
 
         tx.commit();

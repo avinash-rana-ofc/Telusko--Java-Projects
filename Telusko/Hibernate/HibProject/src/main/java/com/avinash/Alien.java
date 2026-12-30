@@ -7,9 +7,9 @@ public class Alien {
 
     @Id
     private int aid;
-    @Column(name = "alien_name")
     private String aname;
     private String tech;
+    @OneToOne
     private Laptop laptop;
 
     public int getAid() {
