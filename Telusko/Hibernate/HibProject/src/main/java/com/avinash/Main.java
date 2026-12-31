@@ -24,11 +24,14 @@ public class Main {
 //        select * from laptop where ram = 16; SQL
 //        from laptop where ram = 16; HQL
 
-        Query query = session.createQuery("FROM Laptop WHERE ram = 16");
-        List<Laptop> laptopList = query.getResultList();
+        Query query = session.createQuery("SELECT model, brand FROM Laptop WHERE ram = ?1");
+        query.setParameter(1, 8);
+        List<Object []> laptopList = query.getResultList();
         //Laptop l1 = session.find(Laptop.class, 1);
 
-        System.out.println(laptopList);
+        for(Object[] data : laptopList){
+            System.out.println(data[0] + " " + data[1]);
+        }
         session.close();
 
         sf.close();
