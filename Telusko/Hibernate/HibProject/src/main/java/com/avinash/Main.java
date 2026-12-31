@@ -21,17 +21,8 @@ public class Main {
 
         Session session = sf.openSession();
 
-//        select * from laptop where ram = 16; SQL
-//        from laptop where ram = 16; HQL
-
-        Query query = session.createQuery("SELECT model, brand FROM Laptop WHERE ram = ?1");
-        query.setParameter(1, 8);
-        List<Object []> laptopList = query.getResultList();
-        //Laptop l1 = session.find(Laptop.class, 1);
-
-        for(Object[] data : laptopList){
-            System.out.println(data[0] + " " + data[1]);
-        }
+        Alien alien = session.find(Alien.class, 1);
+        System.out.println(alien.getLaptops());
         session.close();
 
         sf.close();
