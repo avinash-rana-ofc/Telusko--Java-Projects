@@ -41,19 +41,11 @@ public class Main {
         a2.setTech("Python");
         a2.setLaptops(Arrays.asList(l1,l3));
 
-        Alien a3 = new Alien();
-        a3.setAid(3);
-        a3.setAname("Jane");
-        a3.setTech("AI");
-        a3.setLaptops(Arrays.asList(l1));
 
-        l1.setAliens(Arrays.asList(a1, a2));
-        l2.setAliens(Arrays.asList(a1, a3));
-        l3.setAliens(Arrays.asList(a3));
 
         a1.setLaptops(Arrays.asList(l1, l2));
-        a2.setLaptops(Arrays.asList(l1));
-        a3.setLaptops(Arrays.asList(l2, l3));
+        a2.setLaptops(Arrays.asList(l3));
+
 
 
 
@@ -72,14 +64,20 @@ public class Main {
         session.persist(l3);
         session.persist(a1);
         session.persist(a2);
-        session.persist(a3);
 
         tx.commit();
 
 
         session.close();
+
+        Session session1 = sf.openSession();
+        Alien a3 = session1.find(Alien.class, 1);
+        System.out.println(a3);
+        session1.close();
+
+
         sf.close();
 
-        System.out.println(a1);
+//        System.out.println(a1);
     }
 }

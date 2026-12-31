@@ -11,7 +11,7 @@ public class Alien {
     private int aid;
     private String aname;
     private String tech;
-    @ManyToMany(mappedBy = "aliens")
+    @OneToMany(fetch = FetchType.EAGER)
     private List<Laptop> laptops;
 
     public int getAid() {
